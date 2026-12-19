@@ -226,6 +226,8 @@ input[type=color] { width: 34px; height: 30px; padding: 0; border: 1px solid #5A
 .r-menu { flex: 0 0 200px; padding: 10px; background: #0E1626; border-right: 1px solid var(--bord); display: flex; flex-direction: column; gap: 2px; }
 .r-menu button { height: 38px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; color: var(--doux); text-align: left; font-size: 14px; font-weight: 600; }
 .r-menu button:hover { background: var(--releve); }
+.r-menu a.r-lien-pdf { display: flex; align-items: center; min-height: 38px; padding: 0 12px; border-radius: 8px; color: var(--doux); font-size: 14px; font-weight: 600; text-decoration: none; }
+.r-menu a.r-lien-pdf:hover { background: var(--releve); }
 .r-menu button.actif { background: var(--moutarde); color: var(--vertfonce); }
 .r-pages { flex: 1; min-width: 0; overflow: auto; padding: 18px 22px; }
 .r-page { display: flex; flex-direction: column; gap: 12px; }
@@ -1560,6 +1562,9 @@ body.regie-tc .tc-panneau { display: flex; gap: 10px; margin: 0 28px; padding: 1
           <button type="button" data-page="langue">Langue</button>
           <button type="button" data-page="stockage">Stockage</button>
           <button type="button" data-page="apropos">À propos</button>
+          <span class="r-groupe">Aide</span>
+          <a class="r-lien-pdf" href="https://wise-ecran.vercel.app/guide.pdf" target="_blank" rel="noopener" download="Wise-Ecran-Guide-Utilisation.pdf">📖 Guide d’utilisation (PDF)</a>
+          <a class="r-lien-pdf" href="https://wise-ecran.vercel.app/guide-obs.pdf" target="_blank" rel="noopener" download="Wise-Ecran-Guide-Flux-Transparent.pdf">🎥 Guide du flux transparent OBS (PDF)</a>
           <span class="r-groupe">Soutien</span>
           <button type="button" data-page="don" class="r-don"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-3 4.6 4.6 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>Faire un don</button>
           <span class="r-version">Version 27.3</span>
