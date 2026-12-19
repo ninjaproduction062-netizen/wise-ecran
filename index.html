@@ -977,7 +977,7 @@ body.regie-tc .tc-panneau { display: flex; gap: 10px; margin: 0 28px; padding: 1
         </div>
         <label>Adresse e-mail<input class="champ" type="email" id="i-email" autocomplete="email" ></label>
         <label>Mot de passe (8 caractères minimum)<input class="champ" type="password" id="i-mdp" autocomplete="new-password" ></label>
-        <label class="case-consentement"><input type="checkbox" id="i-prevenir" checked> <span>Prévenir le concepteur de Wise Écran de mon inscription et de mes connexions (nom de l’église, ville, nom, e-mail et téléphone). Cela l’aide à suivre les Églises qui utilisent le logiciel. Vous pouvez changer d’avis dans Réglages, Profil.</span></label>
+        <label class="case-consentement"><input type="checkbox" id="i-prevenir" checked> <span>Prévenir le concepteur de Wise Écran de mon inscription (nom de l’église, ville, nom, e-mail et téléphone), puis, une fois par jour au plus, quand j’ouvre le logiciel et quand un culte passe en direct. Cela l’aide à suivre les Églises qui utilisent Wise Écran. Vous pouvez changer d’avis dans Réglages, Profil.</span></label>
         <div class="erreur cache" id="err-inscription"></div>
         <button class="btn plein" type="submit" style="height:52px; font-size:16px">Créer mon compte</button>
       </form>
@@ -1574,7 +1574,7 @@ body.regie-tc .tc-panneau { display: flex; gap: 10px; margin: 0 28px; padding: 1
               <div><span class="petit">E-mail</span><b id="r-email"></b></div>
             </div>
             <h3>Notifications</h3>
-            <label class="case-consentement"><input type="checkbox" id="r-prevenir"> <span>Prévenir le concepteur de Wise Écran de mes connexions (nom de l’église, ville, nom).</span></label>
+            <label class="case-consentement"><input type="checkbox" id="r-prevenir"> <span>Prévenir le concepteur de Wise Écran, une fois par jour au plus, quand j’ouvre le logiciel et quand un culte passe en direct (nom de l’église, ville, nom).</span></label>
             <h3>Session</h3>
             <div class="ligne"><button class="btn petit-btn" type="button" data-action="guide">Revoir le guide de démarrage</button><button class="btn petit-btn" type="button" data-action="deconnexion">Se déconnecter</button></div>
           </section>
@@ -4005,23 +4005,47 @@ window.addEventListener('beforeunload', () => { Object.values(fenetres).forEach(
 /* ---------- Accueil, compte et guide ---------- */
 const CLE_COMPTE = 'wise-ecran-compte';
 /* Notifications au concepteur (application ntfy, avec l’accord de l’Église) */
-const SUJET_NOTIF = 'wise-ecran-w5z3vgomrs09b9';
+const URL_NOTIF = 'https://wise-ecran.vercel.app/api/notif';
+const CLE_FILE_NOTIF = 'wise-ecran-notif-file';
 function prevenirConcepteur(type, c) { setTimeout(() => { try { envoyerNotif(type, c); } catch (e) { /* la notification ne doit jamais bloquer le logiciel */ } }, 50); }
+function appareilNotif() {
+  const u = navigator.userAgent || '';
+  const os = /Windows/.test(u) ? 'Windows' : /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iPhone ou iPad' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Ordinateur';
+  const nav = /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : 'navigateur';
+  return os + ', ' + nav;
+}
+function sourceNotif() { return location.protocol === 'file:' ? 'Fichier sur l’ordinateur' : 'Site ' + location.hostname; }
+function fileNotif(f) {
+  if (f) { try { localStorage.setItem(CLE_FILE_NOTIF, JSON.stringify(f.slice(-20))); } catch (e) { /* rien */ } return f; }
+  try { return JSON.parse(localStorage.getItem(CLE_FILE_NOTIF) || '[]'); } catch (e) { return []; }
+}
+function posterNotif(p) {
+  try {
+    fetch(URL_NOTIF, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(p) })
+      .then((r) => { if (!r.ok && r.status >= 500) throw new Error('serveur'); })
+      .catch(() => { const f = fileNotif(); f.push(p); fileNotif(f); });
+  } catch (e) { const f = fileNotif(); f.push(p); fileNotif(f); }
+}
+function viderFileNotif() {
+  if (navigator.onLine === false) return;
+  const f = fileNotif(); if (!f.length) return;
+  fileNotif([]); f.forEach(posterNotif);
+}
 function envoyerNotif(type, c) {
   if (!c || c.prevenir === false) return;
   if (/claude\.ai|claudeusercontent/.test(location.hostname)) return;
-  if (type === 'connexion') {
-    let derniere = 0; try { derniere = Number(localStorage.getItem('wise-ecran-notif') || 0); } catch (e) { /* rien */ }
-    if (Date.now() - derniere < 2 * 3600 * 1000) return;
+  if (type === 'connexion' || type === 'culte') {
+    const cle = 'wise-ecran-notif-' + type, jour = new Date().toISOString().slice(0, 10);
+    let dernier = ''; try { dernier = localStorage.getItem(cle) || ''; } catch (e) { /* rien */ }
+    if (dernier === jour) return;
+    try { localStorage.setItem(cle, jour); } catch (e) { /* rien */ }
   }
-  try { localStorage.setItem('wise-ecran-notif', String(Date.now())); } catch (e) { /* rien */ }
-  const titre = type === 'inscription' ? 'Nouvelle Église sur Wise Écran' : 'Connexion à Wise Écran';
-  const lignes = type === 'inscription'
-    ? [c.eglise + ' — ' + c.ville, 'Responsable : ' + c.nom, 'E-mail : ' + c.email].concat(c.tel ? ['Téléphone : ' + c.tel] : [])
-    : [c.eglise + ' (' + c.ville + ')', c.nom + ' vient d’ouvrir Wise Écran.'];
-  const url = 'https://ntfy.sh/' + SUJET_NOTIF + '?title=' + encodeURIComponent(titre) + '&tags=' + (type === 'inscription' ? 'tada' : 'wave');
-  const p = fetch(url, { method: 'POST', mode: 'no-cors', body: lignes.join('\n') }); if (p && p.catch) p.catch(() => {});
+  const p = { type, eglise: c.eglise || '', ville: c.ville || '', nom: c.nom || '', source: sourceNotif(), appareil: appareilNotif(), t: Date.now() };
+  if (type === 'inscription') { p.email = c.email || ''; p.tel = c.tel || ''; try { localStorage.setItem('wise-ecran-notif-connexion', new Date().toISOString().slice(0, 10)); } catch (e) { /* rien */ } }
+  posterNotif(p);
 }
+window.addEventListener('online', viderFileNotif);
+setTimeout(viderFileNotif, 4000);
 let vueActuelle = 'accueil';
 function ecrireCompte(c) { try { localStorage.setItem(CLE_COMPTE, JSON.stringify(c)); } catch (e) { /* stockage indisponible */ } }
 function lireCompte() { try { return JSON.parse(localStorage.getItem(CLE_COMPTE) || 'null'); } catch (e) { return null; } }
@@ -7116,6 +7140,20 @@ var qrcode = function() {
   }
   const orig = window.majScene;
   window.majScene = function () { const res = orig.apply(this, arguments); if (!dedans) verifier(); return res; };
+})();
+</script>
+
+<script>
+/* ---------- Notifications : ouverture du logiciel et culte en direct ---------- */
+(function () {
+  if (typeof MODE_SORTIE !== 'undefined' && MODE_SORTIE) return;
+  setTimeout(() => { const c = lireCompte(); if (c && vueActuelle === 'regie') prevenirConcepteur('connexion', c); }, 3000);
+  const orig = window.majDirect;
+  window.majDirect = function () {
+    const r = orig.apply(this, arguments);
+    try { if (vueActuelle === 'regie' && direct.verset && !direct.noir) { const c = lireCompte(); if (c) prevenirConcepteur('culte', c); } } catch (e) { /* rien */ }
+    return r;
+  };
 })();
 </script>
 </body>
