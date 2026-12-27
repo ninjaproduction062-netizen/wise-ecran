@@ -508,7 +508,7 @@ kbd { display: inline-block; min-width: 22px; padding: 2px 7px; border-radius: 5
 .colonne-transition .btn.rond { align-self: center; }
 .corps-nav-bible { padding: 16px !important; gap: 14px !important; overflow: visible !important; }
 .nav-bible { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.fil-bible { position: relative; flex: 1 1 210px; min-width: 0; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px; border-radius: 10px; background: var(--fond); border: 1px solid var(--bord); }
+.fil-bible { position: relative; flex: 3 1 290px; min-width: 0; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px; border-radius: 10px; background: var(--fond); border: 1px solid var(--bord); }
 .trad { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px; border: none; border-radius: 7px; background: transparent; color: var(--moutarde); font: 700 14px Inter, sans-serif; cursor: pointer; }
 .trad:hover { background: var(--releve); }
 .trad svg, .btn-carre svg, .recherche-bible svg, .onglets-outils svg, .entete-panneau svg, .panneau-outil .btn svg, .bouton-communaute svg, .bulle-communaute svg, .avec-icone svg, .r-don svg, .merci-don svg, .rond-communaute svg, .menu-compte .mc-don svg, .r-pied .btn svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -528,9 +528,9 @@ kbd { display: inline-block; min-width: 22px; padding: 2px 7px; border-radius: 5
 #ajout-favori[aria-pressed="true"] { color: var(--moutarde); border-color: var(--moutarde); }
 #ajout-favori[aria-pressed="true"] svg { fill: currentColor; }
 #btn-az[aria-pressed="true"] { background: var(--moutarde); color: var(--vertfonce); border-color: var(--moutarde); }
-.recherche-bible { flex: 0 1 190px; min-width: 130px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--bord2); background: var(--fond); color: var(--discret); cursor: text; }
+.recherche-bible { flex: 1 1 110px; min-width: 110px; max-width: 210px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--bord2); background: var(--fond); color: var(--discret); cursor: text; }
 .recherche-bible:focus-within { border-color: var(--moutarde); }
-.recherche-bible input { flex: 1; min-width: 0; height: 100%; border: none; background: transparent; color: var(--texte); font: 14px Inter, sans-serif; outline: none; }
+.recherche-bible input { text-overflow: ellipsis; flex: 1; min-width: 0; height: 100%; border: none; background: transparent; color: var(--texte); font: 14px Inter, sans-serif; outline: none; }
 .zone-grille { flex: 1 1 auto; min-height: 0; padding: 14px; border-radius: 12px; background: var(--fond); border: 1px solid var(--bord); }
 .grille-bible { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-content: start; }
 .grille-bible .tuile { height: 52px; border-radius: 10px; border: 1px solid var(--bord2); background: var(--releve); color: var(--texte); font: 600 16px Inter, sans-serif; cursor: pointer; padding: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: border-color .12s, background .12s; }
@@ -953,6 +953,7 @@ body.regie-tc .tc-panneau { display: flex; gap: 10px; margin: 0 28px; padding: 1
 .auto-pied input { width: 54px; height: 30px; border-radius: 8px; border: 1px solid var(--bord2); background: var(--fond); color: var(--texte); font: 600 13px Inter, sans-serif; text-align: center; }
 .auto-pied .lien-ajout { border: 0; background: none; color: var(--moutarde); font: 700 12px Inter, sans-serif; cursor: pointer; padding: 4px 0; }
 
+@media (max-width: 1400px) { .fil-bible { flex: 1 1 100%; } .recherche-bible { max-width: none; } }
 /* Écoute du prédicateur */
 #btn-ecoute svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #btn-ecoute.ecoute-on { background: #C7352B; border-color: #C7352B; color: #fff; }
@@ -1555,7 +1556,7 @@ body.regie-tc .tc-panneau { display: flex; gap: 10px; margin: 0 28px; padding: 1
       <div class="r-pages">
         <ol class="etapes-aide">
           <li><b>Ouvrez vos écrans.</b> Dans la rangée d’icônes, ouvrez l’écran assemblée (le projecteur) et l’écran de scène (devant le prédicateur). Faites glisser chaque fenêtre sur le bon écran, puis double-cliquez dedans pour le plein écran.</li>
-          <li><b>Choisissez un module.</b> Bible, Titres, Minuterie et messages, Chants, Médias, Studio de fonds, Studio de projection ou Texte&nbsp;: le panneau du bas change selon l’icône choisie.</li>
+          <li><b>Choisissez un module.</b> Bible, Titres, Minuterie et messages, Chants, Studio de projection ou Texte&nbsp;: le panneau du bas change selon l’icône choisie.</li>
           <li><b>Trouvez un verset.</b> Dans Bible, cliquez sur un livre, un chapitre, puis le numéro du verset. Vous pouvez aussi taper «&nbsp;Jean 3:16&nbsp;» ou un mot comme «&nbsp;paix&nbsp;» dans la recherche. Double-cliquez sur un numéro pour l’envoyer tout de suite.</li>
           <li><b>Préparez dans l’Aperçu.</b> Ce que vous choisissez s’affiche d’abord à gauche, dans l’Aperçu. L’assemblée ne le voit pas encore.</li>
           <li><b>Envoyez dans le Direct.</b> Le bouton «&nbsp;Envoyer&nbsp;», ou la touche Entrée, envoie l’Aperçu dans le Direct, avec une coupure ou un fondu (à régler dans Bible, onglet Options). Le verset ou le couplet suivant se prépare tout seul.</li>
@@ -2840,7 +2841,7 @@ function afficherStyleCouche() {
   if (c.type === 'fond') {
     const l = ligneStyle('Couleur'); l.classList.add('fonds-studio');
     FONDS_STUDIO.forEach(([css, nom]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pastille-fond' + (c.css === css && !c.anime ? ' choisi' : ''); b.style.background = css; b.title = nom; b.setAttribute('aria-label', nom); b.addEventListener('click', () => { c.css = css; delete c.anime; modifierCouche(c); }); l.appendChild(b); });
-    const la = ligneStyle('Fond animé'); boutonStyle(la, c.anime ? 'Fond animé utilisé · mettre à jour' : 'Utiliser le fond du Studio de fonds', !!c.anime, () => { c.anime = configFondAnime(); modifierCouche(c); });
+    if (!MODULES_MASQUES.includes('style')) { const la = ligneStyle('Fond animé'); boutonStyle(la, c.anime ? 'Fond animé utilisé · mettre à jour' : 'Utiliser le fond du Studio de fonds', !!c.anime, () => { c.anime = configFondAnime(); modifierCouche(c); }); }
   }
   if (c.type === 'bible') {
     const l = ligneStyle('Verset');
@@ -3782,8 +3783,11 @@ $('#rejouer-titre').addEventListener('click', () => { if (titreDirect) envoyerTi
 /* ---------- Modules ---------- */
 const MODULES = { texte: ['dock-texte-canevas', 'dock-texte-reglages'], medias: ['dock-medias', 'dock-reglages-media'], studio: ['dock-canaux', 'dock-contenus-studio'], bible: ['dock-bible', 'dock-outils-bible'], chants: ['dock-bible', 'dock-outils-bible'], titres: ['dock-titres'], minuterie: ['dock-scene', 'dock-messages'], style: ['dock-fonds-motifs', 'dock-fonds-reglages'] };
 let moduleActuel = 'bible';
+/* Modules retirés pour l’instant : vider cette liste pour les remettre. */
+const MODULES_MASQUES = ['medias', 'style'];
+MODULES_MASQUES.forEach((m) => document.querySelectorAll('[data-module="' + m + '"], [data-choix-module="' + m + '"]').forEach((b) => { b.hidden = true; b.style.display = 'none'; }));
 function choisirModule(nom) {
-  if (!MODULES[nom]) nom = 'bible';
+  if (!MODULES[nom] || MODULES_MASQUES.includes(nom)) nom = 'bible';
   moduleActuel = nom;
   document.querySelectorAll('.barre-modules [data-module]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.module === nom)));
   document.querySelectorAll('[data-choix-module]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.choixModule === nom)));
